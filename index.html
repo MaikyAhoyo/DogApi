@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorador de Razas de Perros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3b82f6",
+              secondary: "#60a5fa",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 min-h-screen p-5 font-sans">
+    <div class="max-w-4xl mx-auto">
+      <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-slate-900 mb-2">
+          Explorador de Razas de Perros
+        </h1>
+        <p class="text-slate-500 text-lg">
+          Selecciona una raza o genera una imagen aleatoria
+        </p>
+      </header>
+
+      <section
+        class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-wrap gap-4 items-center justify-center mb-8"
+      >
+        <button
+          id="random-btn"
+          class="bg-primary hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg transition-colors duration-200 shadow-sm flex items-center gap-2"
+        >
+          <span>🎲</span> Perro Aleatorio
+        </button>
+
+        <div class="relative">
+          <select
+            id="breed-select"
+            class="block w-64 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg border bg-gray-50 hover:bg-white transition-colors cursor-pointer"
+          >
+            <option value="">Cargando razas...</option>
+          </select>
+        </div>
+
+        <div id="sub-breed-container" class="relative hidden">
+          <select
+            id="sub-breed-select"
+            class="block w-64 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-lg border bg-gray-50 hover:bg-white transition-colors cursor-pointer"
+          ></select>
+        </div>
+      </section>
+
+      <main id="gallery" class="text-center">
+        <h2
+          id="gallery-title"
+          class="text-2xl font-bold text-slate-700 mb-6 capitalize"
+        ></h2>
+
+        <div
+          id="image-container"
+          class="flex justify-center items-center min-h-[400px]"
+        >
+          <div class="text-slate-400 flex flex-col items-center animate-pulse">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-16 w-16 mb-4 opacity-50"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
+            </svg>
+            <span>Selecciona una raza o presiona Aleatorio para comenzar</span>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <button
+            id="load-more-btn"
+            class="hidden bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-semibold py-2 px-6 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md active:scale-95"
+          >
+            Generar otra imagen
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
